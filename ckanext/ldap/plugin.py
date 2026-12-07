@@ -181,7 +181,11 @@ class LdapPlugin(SingletonPlugin):
         """
         if 'ckanext-ldap-user' in session:
             del session['ckanext-ldap-user']
-            session.save()
+            # On CKAN < 2.10 (Beaker), Flask skips save_session() when the session only
+            # holds Beaker's default keys, as it does once our key is removed, so the
+            # deletion would never be persisted. Later versions have no session.save().
+            if toolkit.check_ckan_version(max_version='2.9.99'):
+                session.save()
 
     def get_helpers(self):
         return {'is_ldap_user': is_ldap_user, 'get_login_action': get_login_action}
