@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.2.1 (2026-12-07)
+
+### Fix
+
+- persist logout on CKAN 2.9 with explicit session.save()
+- remove redundant session.save() calls
+
+### Tests
+
+- drop assertions on removed session.save() calls
+
 ## v4.2.0 (2026-11-27)
 
 ### Feature
